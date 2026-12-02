@@ -612,7 +612,7 @@ class RequisicaoWorkflow
     }
 
     /**
-     * Um líder do estoque confirma que o produto chegou, com a foto da chegada. Encerra a transferência.
+     * Quem pediu confirma que o produto chegou, com a foto da chegada. Encerra a transferência.
      */
     public function receberTransferencia(Requisicao $requisicao, User $por, ?UploadedFile $foto, ?string $observacao): Requisicao
     {

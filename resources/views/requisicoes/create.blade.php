@@ -267,7 +267,7 @@
                     <span class="grid size-[26px] place-items-center rounded-[5px] bg-surface-alt text-[11px] text-mid-gray">04</span>
                     <span class="font-display text-[14px] font-bold text-ink">Transferência</span>
                 </h2>
-                <p class="ajuda mb-4">O estoque tira a foto do produto na saída e na chegada.</p>
+                <p class="ajuda mb-4">Quem envia tira a foto do produto saindo, e quem pediu tira a foto quando chega.</p>
                 <div class="grid gap-5 sm:grid-cols-2">
                     @foreach (['filial_origem' => ['De qual filial sai', 'origem'], 'filial_destino' => ['Para qual filial vai', 'destinoFilial']] as $campo => [$rotulo, $modelo])
                         <div>

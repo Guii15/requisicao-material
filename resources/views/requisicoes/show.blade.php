@@ -800,7 +800,7 @@
                     @csrf
                     <input type="hidden" name="_acao" value="enviar">
                     <div class="space-y-4 px-5 py-4">
-                        <p class="text-sm text-ink-soft">Tire a foto do produto saindo de <strong>{{ $requisicao->filial_origem?->rotulo() }}</strong> para <strong>{{ $requisicao->filial_destino?->rotulo() }}</strong>. Depois, um líder do estoque confirma a chegada.</p>
+                        <p class="text-sm text-ink-soft">Tire a foto do produto saindo de <strong>{{ $requisicao->filial_origem?->rotulo() }}</strong> para <strong>{{ $requisicao->filial_destino?->rotulo() }}</strong>. Depois, quem pediu confirma a chegada.</p>
                         <x-campo-foto id="enviar-foto" rotulo="Foto do produto na saída" />
                         <div>
                             <label for="enviar-observacao" class="rotulo">Observação (opcional)</label>

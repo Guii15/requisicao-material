@@ -46,7 +46,7 @@ enum EtapaAssinatura: string
             self::COMPRA_APROVADA => 'Compra aprovada por',
             self::COMPRA_REPROVADA => 'Compra reprovada por',
             self::TRANSFERENCIA => 'Transferido no WinThor por',
-            self::ENVIO => 'Enviado por (estoque)',
+            self::ENVIO => 'Enviado por',
         };
     }
 
