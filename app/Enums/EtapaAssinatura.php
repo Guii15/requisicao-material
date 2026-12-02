@@ -36,7 +36,7 @@ enum EtapaAssinatura: string
             self::REPROVACAO_SETOR => 'Reprovado por',
             self::SEPARACAO => 'Separado por',
             self::LIBERACAO_ESTOQUE => 'Liberado por (Líder do Estoque)',
-            self::REPROVACAO_ESTOQUE => 'Reprovado por (Líder do Estoque)',
+            self::REPROVACAO_ESTOQUE => 'Não aceito por',
             self::ENTREGA => 'Entregue por',
             self::RETIRADA => 'Retirado por', // só em registros antigos, que tinham assinatura desenhada
             self::RECEBIMENTO => 'Recebimento confirmado por',

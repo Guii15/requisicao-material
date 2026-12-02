@@ -38,7 +38,7 @@ enum AcaoEvento: string
             self::CANCELAMENTO => 'Cancelada',
             self::SEPARACAO => 'Separada',
             self::LIBERACAO => 'Liberada pelo estoque',
-            self::REPROVACAO_ESTOQUE => 'Reprovada pelo estoque',
+            self::REPROVACAO_ESTOQUE => 'Não aceita pelo setor',
             self::ENTREGA => 'Entregue e retirada',
             self::RECEBIMENTO => 'Recebimento confirmado',
             self::DEVOLUCAO => 'Devolução conferida',

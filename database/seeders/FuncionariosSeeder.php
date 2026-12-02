@@ -30,6 +30,8 @@ class FuncionariosSeeder extends Seeder
      * matrícula, nome, login, setor, papel no setor (LIDER/SUBLIDER), marcações, outros setores que aprova.
      * A Meire Vale (9005) não está no WinThor: a matrícula é provisória.
      */
+    // Israel, Washington, Wesley e Yuri são motoristas: ficam no setor Estoque, mas sem a marcação
+    // de estoque, então não separam nem conferem devolução (02/12/2026).
     private const FUNCIONARIOS = [
         [80, 'Camila Bonfim Martins', 'camila.martins', 'ENTRADA', '', [], ''],
         [41, 'Paloma Maclaine do Nascimento', 'paloma.nascimento', 'ENTRADA', 'LIDER', [], ''],
@@ -37,7 +39,7 @@ class FuncionariosSeeder extends Seeder
         [128, 'Bruno Henrique Silva', 'bruno.silva', 'ESTOQUE', '', ['ESTOQUE'], ''],
         [48, 'Geisla Felix Luiz', 'geisla.luiz', 'ESTOQUE', 'LIDER', ['ESTOQUE', 'LIDER_ESTOQUE'], 'SHOWROOM; NINJA PLACE'],
         [14, 'Guilherme Silva de Lima', 'guilherme.lima', 'ESTOQUE', '', ['ESTOQUE'], ''],
-        [9003, 'Israel Elias de Oliveira', 'israel.oliveira', 'ESTOQUE', '', ['ESTOQUE'], ''],
+        [9003, 'Israel Elias de Oliveira', 'israel.oliveira', 'ESTOQUE', '', [], ''],
         [47, 'Kelber Leone Vilela', 'kelber.vilela', 'ESTOQUE', 'LIDER', ['ESTOQUE', 'LIDER_ESTOQUE', 'APROVA_COMPRAS'], 'SHOWROOM; NINJA PLACE'],
         [153, 'Leticia Christina Diniz Goncalves', 'leticia.goncalves', 'ESTOQUE', '', ['ESTOQUE'], ''],
         [154, 'Lorrane Aparecida Balandino', 'lorrane.balandino', 'ESTOQUE', '', ['ESTOQUE'], ''],
@@ -48,9 +50,9 @@ class FuncionariosSeeder extends Seeder
         [131, 'Pedro Augusto Gino da Cruz', 'pedro.cruz', 'ESTOQUE', '', ['ESTOQUE'], ''],
         [69, 'Sergio de Castro Jardim', 'sergio.jardim', 'ESTOQUE', 'LIDER', ['ESTOQUE', 'LIDER_ESTOQUE', 'APROVA_COMPRAS'], 'SHOWROOM; NINJA PLACE'],
         [146, 'Vitor Lorran Germano Paulino', 'vitor.paulino', 'ESTOQUE', '', ['ESTOQUE'], ''],
-        [9004, 'Washington Luis de Oliveira', 'washington.oliveira', 'ESTOQUE', '', ['ESTOQUE'], ''],
-        [13, 'Wesley Diego Conceicao dos Santos', 'wesley.santos', 'ESTOQUE', '', ['ESTOQUE'], ''],
-        [116, 'Yuri da Silva Alves', 'yuri.alves', 'ESTOQUE', '', ['ESTOQUE'], ''],
+        [9004, 'Washington Luis de Oliveira', 'washington.oliveira', 'ESTOQUE', '', [], ''],
+        [13, 'Wesley Diego Conceicao dos Santos', 'wesley.santos', 'ESTOQUE', '', [], ''],
+        [116, 'Yuri da Silva Alves', 'yuri.alves', 'ESTOQUE', '', [], ''],
         [35, 'Hayla Vitoria Correa Souza', 'hayla.souza', 'FINANCEIRO/TESOURARIA', 'LIDER', [], ''],
         [152, 'Janaina Regina Pinto', 'janaina.pinto', 'FINANCEIRO/TESOURARIA', '', [], ''],
         [93, 'Thamires Cassimiro Pinto da Silva', 'thamires.silva', 'FINANCEIRO/TESOURARIA', '', [], ''],

@@ -48,7 +48,7 @@ class PedidoParaOutroSetorTest extends TestCase
 
     private function pedirParaOTi(string $tipo): Requisicao
     {
-        $entrada = Setor::factory()->create(['nome' => 'ENTRADA']);
+        $entrada = Setor::query()->where('nome', 'ENTRADA')->first() ?? Setor::factory()->create(['nome' => 'ENTRADA']);
         $dados = ['tipo' => $tipo, 'setor_destino_id' => $this->ti->id];
         if ($tipo === 'USO_CONSUMO') {
             $dados['data_prevista_devolucao'] = null;
@@ -103,5 +103,38 @@ class PedidoParaOutroSetorTest extends TestCase
         $this->assertSame(StatusRequisicao::AGUARDANDO_APROVACAO, $requisicao->status);
         $this->assertTrue($this->kelber->can('aprovar', $requisicao));
         $this->assertFalse(Gate::forUser($this->doTi)->allows('acessar-separacao'));
+    }
+
+    public function test_o_setor_de_destino_pode_nao_aceitar_o_pedido(): void
+    {
+        // Decisão de 02/12/2026: quem recebe o pedido pode não aceitar, dizendo o motivo.
+        foreach (['USO_CONSUMO', 'TESTE'] as $tipo) {
+            $requisicao = $this->pedirParaOTi($tipo);
+
+            $this->assertTrue($this->doTi->can('reprovarEstoque', $requisicao));
+            $this->assertFalse($this->estoquista->can('reprovarEstoque', $requisicao));
+            $this->assertFalse($this->kelber->can('reprovarEstoque', $requisicao));
+            $this->assertFalse($requisicao->solicitante->can('reprovarEstoque', $requisicao));
+
+            $this->actingAs($this->doTi)->get("/requisicoes/{$requisicao->numero}")->assertSee('Não aceitar pedido');
+            $this->actingAs($this->doTi)
+                ->post("/requisicoes/{$requisicao->numero}/reprovar-estoque", ['motivo' => 'Não temos esse item no TI.'])
+                ->assertSessionHasNoErrors();
+
+            $requisicao->refresh();
+            $this->assertSame(StatusRequisicao::REPROVADA_ESTOQUE, $requisicao->status);
+            $this->assertSame('Não temos esse item no TI.', $requisicao->motivo_reprovacao_estoque);
+            $this->assertTrue(app(AssinaturaService::class)->verificar($requisicao)->integro);
+            $this->assertFalse($this->doTi->can('separar', $requisicao));
+        }
+    }
+
+    public function test_pedido_para_o_estoque_continua_sem_o_botao_de_nao_aceitar(): void
+    {
+        $requisicao = $this->abrirRequisicao(User::factory()->create(), ['tipo' => 'USO_CONSUMO', 'data_prevista_devolucao' => null]);
+        $this->workflow->aprovar($requisicao, $this->kelber, 'password');
+
+        $this->assertFalse($this->estoquista->can('reprovarEstoque', $requisicao->fresh()));
+        $this->assertFalse($this->kelber->can('reprovarEstoque', $requisicao->fresh()));
     }
 }

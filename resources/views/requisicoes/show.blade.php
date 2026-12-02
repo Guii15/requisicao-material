@@ -51,7 +51,7 @@
                 </button>
             @endcan
             @can('reprovarEstoque', $requisicao)
-                <button type="button" class="botao botao-perigo-contorno" x-data x-on:click="$dispatch('abrir-modal', 'reprovar-estoque')">Reprovar no estoque</button>
+                <button type="button" class="botao botao-perigo-contorno" x-data x-on:click="$dispatch('abrir-modal', 'reprovar-estoque')">Não aceitar pedido</button>
             @endcan
             @can('liberar', $requisicao)
                 <button type="button" class="botao botao-primario" x-data x-on:click="$dispatch('abrir-modal', 'liberar')">
@@ -467,7 +467,7 @@
                         <button type="button" class="botao botao-secundario" x-on:click="aberto = false">Fechar</button>
                         <button type="submit" class="botao botao-perigo" :disabled="enviando">
                             <x-phosphor-circle-notch x-show="enviando" x-cloak class="size-[18px] animate-spin" aria-hidden="true" />
-                            <span x-text="enviando ? 'Enviando…' : 'Assinar e reprovar'"></span>
+                            <span x-text="enviando ? 'Enviando…' : 'Assinar e não aceitar'"></span>
                         </button>
                     </div>
                 </form>
@@ -547,14 +547,14 @@
                 </form>
             </x-modal>
 
-            <x-modal nome="reprovar-estoque" :titulo="'Reprovar no estoque '.$requisicao->numero" :abrir="old('_acao') === 'reprovar-estoque' && $errors->any()">
+            <x-modal nome="reprovar-estoque" :titulo="'Não aceitar '.$requisicao->numero" :abrir="old('_acao') === 'reprovar-estoque' && $errors->any()">
                 <form method="POST" action="{{ route('requisicoes.reprovar-estoque', $requisicao) }}" x-data="{ enviando: false }" x-on:submit="enviando = true">
                     @csrf
                     <input type="hidden" name="_acao" value="reprovar-estoque">
                     <div class="space-y-4 px-5 py-4">
                         <div>
-                            <label for="reprovar-estoque-motivo" class="rotulo">Motivo da reprovação</label>
-                            <p class="ajuda">O solicitante vai ver este texto.</p>
+                            <label for="reprovar-estoque-motivo" class="rotulo">Por que não vai aceitar?</label>
+                            <p class="ajuda">O pedido é encerrado e quem pediu vai ver este texto.</p>
                             <textarea id="reprovar-estoque-motivo" name="motivo" rows="3" maxlength="1000" required data-foco
                                       class="campo mt-1.5 @error('motivo') campo-erro @enderror">{{ old('_acao') === 'reprovar-estoque' && is_string(old('motivo')) ? old('motivo') : '' }}</textarea>
                             @error('motivo')
@@ -857,7 +857,7 @@
                     <div class="space-y-4 px-5 py-4">
                         <div>
                             <label for="recusar-recebimento-motivo" class="rotulo">Motivo da recusa</label>
-                            <p class="ajuda">O solicitante vai ver este texto. A transferência fica encerrada como reprovada pelo estoque.</p>
+                            <p class="ajuda">O solicitante vai ver este texto. A transferência fica encerrada como recebimento recusado.</p>
                             <textarea id="recusar-recebimento-motivo" name="motivo" rows="3" maxlength="1000" required data-foco
                                       class="campo mt-1.5 @error('motivo') campo-erro @enderror">{{ old('_acao') === 'recusar-recebimento' && is_string(old('motivo')) ? old('motivo') : '' }}</textarea>
                             @error('motivo')

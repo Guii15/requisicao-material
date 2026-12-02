@@ -98,7 +98,7 @@ class EstoqueController extends Controller
     {
         $workflow->reprovarEstoque($requisicao, $request->user(), $this->texto($request, 'motivo'), $this->texto($request, 'senha'));
 
-        return $this->depoisDeAssinar($request, $requisicao, 'liberacao.index')->with('sucesso', "Requisição {$requisicao->numero} reprovada pelo estoque.");
+        return $this->depoisDeAssinar($request, $requisicao, 'separacao.index')->with('sucesso', "Requisição {$requisicao->numero} não aceita. Quem pediu vai ver o motivo.");
     }
 
     public function devolucao(Request $request, FilaDeDevolucao $fila): View

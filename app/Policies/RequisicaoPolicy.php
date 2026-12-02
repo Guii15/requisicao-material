@@ -123,7 +123,17 @@ class RequisicaoPolicy
 
     public function reprovarEstoque(User $user, Requisicao $requisicao): bool
     {
-        return $this->liberar($user, $requisicao);
+        // Pedido para outro setor: o setor de destino pode não aceitar, enquanto não separou (02/12/2026).
+        return $this->liberar($user, $requisicao) || $this->naoAceitar($user, $requisicao);
+    }
+
+    public function naoAceitar(User $user, Requisicao $requisicao): bool
+    {
+        return $user->ativo
+            && $requisicao->status === StatusRequisicao::APROVADA
+            && $requisicao->solicitante_id !== $user->id
+            && $this->atende->semAprovacao($requisicao)
+            && $this->atende->atende($user, $requisicao);
     }
 
     /**
@@ -193,10 +203,9 @@ class RequisicaoPolicy
      */
     public function enviarTransferencia(User $user, Requisicao $requisicao): bool
     {
-        // Qualquer pessoa ativa envia (quem está na filial de onde o produto sai), menos quem pediu,
-        // que é quem confirma o recebimento (18/11/2026).
+        // Qualquer pessoa ativa envia (quem está na filial de onde o produto sai), inclusive quem
+        // pediu (02/12/2026). Quem pediu continua sendo quem confirma o recebimento.
         return $user->ativo
-            && $requisicao->solicitante_id !== $user->id
             && $requisicao->tipo === TipoRequisicao::TRANSFERENCIA_FILIAL
             && ($requisicao->status === StatusRequisicao::AGUARDANDO_ENVIO
                 // Pode enviar antes da transferência no WinThor (18/11/2026), uma vez só.
@@ -211,9 +220,8 @@ class RequisicaoPolicy
         return $user->ativo
             && $requisicao->tipo === TipoRequisicao::TRANSFERENCIA_FILIAL
             && $requisicao->status === StatusRequisicao::AGUARDANDO_RECEBIMENTO
-            // Quem pediu confirma que chegou; quem enviou nunca confirma o próprio envio.
-            && $requisicao->solicitante_id === $user->id
-            && $requisicao->enviado_por_id !== $user->id;
+            // Quem pediu confirma que chegou, mesmo que tenha sido ele quem enviou (02/12/2026).
+            && $requisicao->solicitante_id === $user->id;
     }
 
     public function recusarRecebimento(User $user, Requisicao $requisicao): bool

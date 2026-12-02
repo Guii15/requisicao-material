@@ -51,7 +51,7 @@ enum StatusRequisicao: string
             self::EM_SEPARACAO => 'Em separação',
             self::AGUARDANDO_LIBERACAO_ESTOQUE => 'Aguardando liberação do estoque',
             self::LIBERADA => 'Liberada',
-            self::REPROVADA_ESTOQUE => 'Reprovada pelo estoque',
+            self::REPROVADA_ESTOQUE => 'Não aceita pelo setor',
             self::PRONTA_PARA_RETIRADA => 'Pronta para retirada',
             self::ENTREGUE => 'Entregue',
             self::EM_POSSE => 'Em posse',
@@ -99,8 +99,9 @@ enum StatusRequisicao: string
             self::APROVADA => match ($tipo) {
                 TipoRequisicao::COMPRA_FUNCIONARIO => [self::AGUARDANDO_COMPRA, self::CANCELADA],
                 TipoRequisicao::TRANSFERENCIA_FILIAL => [self::AGUARDANDO_TRANSFERENCIA, self::CANCELADA],
-                TipoRequisicao::USO_CONSUMO => [self::AGUARDANDO_LIBERACAO_ESTOQUE, self::EM_SEPARACAO, self::CANCELADA],
-                default => [self::EM_SEPARACAO, self::CANCELADA],
+                // Pedido para outro setor nasce aprovado e o setor pode não aceitar (02/12/2026).
+                TipoRequisicao::USO_CONSUMO => [self::AGUARDANDO_LIBERACAO_ESTOQUE, self::EM_SEPARACAO, self::REPROVADA_ESTOQUE, self::CANCELADA],
+                default => [self::EM_SEPARACAO, self::REPROVADA_ESTOQUE, self::CANCELADA],
             },
             self::AGUARDANDO_COMPRA => [self::COMPRA_APROVADA, self::COMPRA_REPROVADA, self::CANCELADA],
             // Transferência de filial: a responsável transfere no WinThor, o estoque envia (foto da saída)

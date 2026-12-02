@@ -29,6 +29,8 @@ class StatusRequisicaoTest extends TestCase
         $add(S::AGUARDANDO_APROVACAO, S::CANCELADA, ...$ambos);
         $add(S::APROVADA, S::EM_SEPARACAO, ...$ambos);
         $add(S::APROVADA, S::CANCELADA, ...$ambos);
+        // Pedido para outro setor: o setor de destino pode não aceitar (02/12/2026).
+        $add(S::APROVADA, S::REPROVADA_ESTOQUE, ...$ambos);
         $add(S::EM_SEPARACAO, S::PRONTA_PARA_RETIRADA, T::TESTE);
         // Uso e Consumo: aprovação -> liberação do líder do estoque -> separação -> baixa.
         // Aprovado por líder do estoque, a liberação é dispensada e vai direto pra separação.
