@@ -62,4 +62,37 @@ class FuncionariosSeederTest extends TestCase
         $this->assertTrue(User::where('login', 'cesar.marcelino')->firstOrFail()->is_admin);
         $this->assertTrue(User::where('login', 'guilherme.santana')->firstOrFail()->is_admin);
     }
+
+    public function test_bruno_e_leticia_sao_do_rma_e_os_motoristas_nao_separam(): void
+    {
+        $this->seed(FuncionariosSeeder::class);
+
+        $rma = Setor::where('nome', 'RMA')->firstOrFail();
+        $this->assertTrue($rma->ativo);
+        $this->assertSame(['bruno.silva', 'leticia.goncalves'], $rma->usuarios()->orderBy('login')->pluck('login')->all());
+        $this->assertFalse(User::where('login', 'bruno.silva')->firstOrFail()->is_estoque);
+
+        foreach (['israel.oliveira', 'washington.oliveira', 'wesley.santos', 'yuri.alves'] as $motorista) {
+            $this->assertFalse(User::where('login', $motorista)->firstOrFail()->is_estoque, $motorista);
+        }
+    }
+
+    public function test_a_migracao_de_02_12_arruma_um_banco_que_ja_estava_no_ar(): void
+    {
+        $this->seed(FuncionariosSeeder::class);
+        $estoque = Setor::where('nome', 'ESTOQUE')->firstOrFail();
+        Setor::where('nome', 'RMA')->firstOrFail()->usuarios()->update(['setor_id' => $estoque->id, 'is_estoque' => true]);
+        Setor::where('nome', 'RMA')->delete();
+        User::whereIn('login', ['israel.oliveira', 'yuri.alves'])->update(['is_estoque' => true]);
+
+        (require database_path('migrations/2026_12_02_100000_cria_setor_rma_e_ajusta_motoristas.php'))->up();
+
+        $rma = Setor::where('nome', 'RMA')->firstOrFail();
+        $bruno = User::where('login', 'bruno.silva')->firstOrFail();
+        $this->assertSame($rma->id, $bruno->setor_id);
+        $this->assertFalse($bruno->is_estoque);
+        $this->assertFalse(User::where('login', 'israel.oliveira')->firstOrFail()->is_estoque);
+        $this->assertFalse(User::where('login', 'yuri.alves')->firstOrFail()->is_estoque);
+        $this->assertTrue(User::where('login', 'kelber.vilela')->firstOrFail()->is_estoque);
+    }
 }
